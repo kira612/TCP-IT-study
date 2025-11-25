@@ -1,50 +1,34 @@
-# Minimal Python Environment on Ubuntu
+# Minimal Ubuntu + Python Docker Environment
 
-This project sets up a minimal Python environment within a Docker container based on Ubuntu. It is designed for users who need a lightweight Python setup for development or testing purposes.
+This project provides a Dockerfile to create a minimal environment with Ubuntu and Python 3.
 
-## Project Structure
+## Contents
 
-```
-minimal-python-ubuntu
-├── Dockerfile
-├── .dockerignore
-├── docker-compose.yml
-├── scripts
-│   └── setup-python.sh
-├── tests
-│   └── smoke_test.sh
-└── README.md
-```
+- Base Image: `ubuntu:latest`
+- Python: `python3-minimal` (installed with `--no-install-recommends`)
 
-## Getting Started
+## Usage
 
-To build and run the Docker container, follow these steps:
+1. **Build the image:**
 
-1. **Clone the repository:**
    ```bash
-   git clone <repository-url>
-   cd minimal-python-ubuntu
+   docker build -t minimal-python .
    ```
 
-2. **Build the Docker image:**
+2. **Run the container:**
+
    ```bash
-   docker build -t minimal-python-ubuntu .
+   docker run -it --rm minimal-python
    ```
 
-3. **Run the Docker container:**
+3. **Check Python version:**
+
+   Inside the container:
    ```bash
-   docker run -it minimal-python-ubuntu
+   python3 --version
    ```
 
-## Scripts
+## Notes
 
-- **setup-python.sh**: This script installs the minimal Python environment during the Docker image build process.
-- **smoke_test.sh**: This script runs smoke tests to verify that Python is installed correctly.
-
-## Contributing
-
-Feel free to submit issues or pull requests if you have suggestions or improvements for this project.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.# TCP-IT-study
+- `python3-pip` is NOT included to keep the image size minimal.
+- If you need to install packages, you can modify the Dockerfile to include `python3-pip` or install it at runtime.
